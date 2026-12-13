@@ -76,7 +76,7 @@ If you needed additional steps during installation, please specify and I will ad
 
 `docker-compose.yml` runs one bot together with its IPC server, Lavalink, PostgreSQL and Redis.
 
-1. Copy `.env.example` to `.env` and set `BOT_NAME`, `IPC_PORT` and `POSTGRES_PASSWORD`.
+1. Copy `.env.example` to `.env` and set `BOT_NAME`, `IPC_PORT`, `POSTGRES_PASSWORD` and `TOPGG_WEBHOOK_PORT`.
 2. Create `config_<BOT_NAME>.json` from `config_example.json`, with these values for the containers:
     - `"ipc_host": "ipc"` and `"ipc_port"` equal to `IPC_PORT`
     - `"db_credentials"`: `"user": "postgres"`, `"password"` equal to `POSTGRES_PASSWORD`,

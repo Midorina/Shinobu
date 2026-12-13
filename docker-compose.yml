@@ -10,6 +10,9 @@ services:
     restart: unless-stopped
     environment:
       BOT_NAME: ${BOT_NAME:-shinobu}
+    ports:
+      # top.gg vote webhook; must match "webhook_port" in the bot config
+      - "${TOPGG_WEBHOOK_PORT:-5002}:${TOPGG_WEBHOOK_PORT:-5002}"
     volumes:
       - ./config_${BOT_NAME:-shinobu}.json:/app/config_${BOT_NAME:-shinobu}.json:ro
       - ./logs:/app/logs
