@@ -43,6 +43,7 @@
   },
   "reddit_automatically_pull_hot_posts"   : false,
   "reddit_automatically_check_saved_posts": false,
+  "auto_nsfw_enabled"                     : true,
   "reddit_credentials"                    : {
     "client_id"    : "client_id",
     "client_secret": "client_secret"

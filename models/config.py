@@ -35,6 +35,8 @@ class ConfigFile:
         self.reddit_credentials: dict[str, str] = data.get('reddit_credentials')
         self.reddit_automatically_pull_hot_posts: bool = data.get('reddit_automatically_pull_hot_posts', False)
         self.reddit_automatically_check_saved_posts: bool = data.get('reddit_automatically_check_saved_posts', False)
+        # auto-hentai/auto-porn post images on a timer (down to every 5 seconds per channel), pulling from image APIs
+        self.auto_nsfw_enabled: bool = data.get('auto_nsfw_enabled', True)
         self.blizzard_credentials: dict[str, str] = data.get('blizzard_credentials')
         self.patreon_credentials: dict[str, str | int] = data.get('patreon_credentials')
         self.danbooru_credentials: dict[str, str] = data.get('danbooru_credentials')

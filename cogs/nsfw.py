@@ -26,7 +26,9 @@ class NSFW(commands.Cog,
             rate=1, per=2, type=commands.BucketType.guild)
 
         self.active_auto_nsfw_services = list()
-        self.start_auto_nsfw_task = self.bot.loop.create_task(self.start_auto_nsfw_services())
+        self.start_auto_nsfw_task = None
+        if self.bot.config.auto_nsfw_enabled:
+            self.start_auto_nsfw_task = self.bot.loop.create_task(self.start_auto_nsfw_services())
 
         if self.bot.config.reddit_automatically_pull_hot_posts:
             self.fetch_and_save_hot_posts_from_reddit.start()
@@ -250,8 +252,10 @@ class NSFW(commands.Cog,
     def cog_unload(self):
         self.bot.loop.create_task(self.cache.disconnect())
 
-        self.start_auto_nsfw_task.cancel()
-        self.start_checking_urls_task.cancel()
+        if self.start_auto_nsfw_task:
+            self.start_auto_nsfw_task.cancel()
+        if hasattr(self, 'start_checking_urls_task'):
+            self.start_checking_urls_task.cancel()
         self.fetch_and_save_hot_posts_from_reddit.cancel()
 
         for task in self.active_auto_nsfw_services:
@@ -386,6 +390,9 @@ class NSFW(commands.Cog,
                 await nsfw_db.set_auto_nsfw(nsfw_type=nsfw_type, channel_id=None)  # disable
 
                 return await ctx.send_success(f"Auto-{nsfw_type.name} service has successfully been disabled.")
+
+        if not self.bot.config.auto_nsfw_enabled:
+            raise commands.UserInputError(f"Auto-{nsfw_type.name} is currently disabled on this bot.")
 
         if interval < 5:
             raise commands.UserInputError("Interval can not be less than 5!")
