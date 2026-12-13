@@ -11,6 +11,9 @@ parser.add_argument("--port",
                     type=int,
                     help="The port that will be listened to.",
                     default=13337)
+parser.add_argument("--host",
+                    help="The address that will be listened on. Use 0.0.0.0 when running in a container.",
+                    default='localhost')
 args = parser.parse_args()
 
 logger = logging.getLogger('IPC')
@@ -68,7 +71,7 @@ async def main():
     signal.signal(signal.SIGINT, signal.SIG_DFL)
     signal.signal(signal.SIGTERM, signal.SIG_DFL)
 
-    async with websockets.serve(serve, 'localhost', args.port):
+    async with websockets.serve(serve, args.host, args.port):
         logger.info(f"IPC is up with port {args.port}.")
 
         await asyncio.Future()

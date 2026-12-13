@@ -1,0 +1,86 @@
+# Copy to lavalink/application.yml and fill in the CHANGE_THIS values.
+# The password must match "lavalink_nodes_credentials" in the bot config,
+# whose uri should be http://lavalink:2333 when using docker-compose.
+server:
+  port: 2333
+  address: 0.0.0.0
+  http2:
+    enabled: false
+
+plugins:
+  youtube:
+    enabled: true
+    oauth:
+      enabled: true
+      # Log in once with a burner Google account: leave refreshToken out and set
+      # skipInitialization: false, start Lavalink, follow the google.com/device
+      # instructions in its log, then paste the refresh token it prints here.
+      # TV and ANDROID_VR use separate tokens.
+      tv:
+        refreshToken: "CHANGE_THIS"
+        skipInitialization: true
+      vr:
+        refreshToken: "CHANGE_THIS"
+        skipInitialization: true
+    remoteCipher:
+      url: "https://cipher.kikkia.dev/"
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    # Queried in order. ANDROID_VR (with OAuth) returns audio-only Opus formats;
+    # TV (with OAuth) is the fallback and only returns a 360p video format (itag 18).
+    clients:
+      - ANDROID_VR
+      - TV
+      - MUSIC
+      - WEB
+      - WEBEMBEDDED
+      - MWEB
+      - ANDROID_MUSIC
+      - IOS
+      - TVHTML5_SIMPLY
+
+lavalink:
+  plugins:
+    # Snapshot of lavalink-devs/youtube-source master (2026-12-05, "restore android vr playback
+    # and add oauth support for it"). Switch to a release (1.18.3+) once one includes it.
+    - dependency: "dev.lavalink.youtube:youtube-plugin:7e11ffa8e378047f92cf6f61306be769d3bddb80"
+      snapshot: true
+  server:
+    password: "CHANGE_THIS"
+    sources:
+      youtube: false # handled by the youtube plugin above
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      nico: true
+      http: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    youtubeSearchEnabled: true
+    soundcloudSearchEnabled: true
+    gc-warnings: true
+
+metrics:
+  prometheus:
+    enabled: false
+    endpoint: /metrics
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO
+  request:
+    enabled: true
+    includeClientInfo: true
+    includeHeaders: false
+    includeQueryString: true
+    includePayload: false

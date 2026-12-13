@@ -115,6 +115,7 @@ class _InternalIPCHandler:
         self.bot = self.server.bot
 
         self.port = self.bot.config.ipc_port
+        self.host = self.bot.config.ipc_host
         self.identity = f'{self.bot.name}#{self.bot.cluster_id}'
 
         self.ws: websockets.WebSocketClientProtocol | None = None
@@ -135,7 +136,7 @@ class _InternalIPCHandler:
 
         while True:
             try:
-                self.ws = await websockets.connect(f'ws://localhost:{self.port}')
+                self.ws = await websockets.connect(f'ws://{self.host}:{self.port}')
             except (OSError, asyncio.TimeoutError, websockets.InvalidMessage):
                 self.bot.logger.error("Websocket connection attempt is refused. "
                                       f"IPC server is most likely dead or never launched at all.\n"

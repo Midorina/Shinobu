@@ -8,3 +8,7 @@ logs
 
 config_shinobu.json
 config_midobot.json
+
+.env
+lavalink/application.yml
+*.bak*

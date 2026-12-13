@@ -9,6 +9,7 @@ class ConfigFile:
         # mandatory
         self.token: str = data.get('token')
         self.ipc_port: int = data.get('ipc_port')
+        self.ipc_host: str = data.get('ipc_host', 'localhost')
         self.db_credentials: dict[str, str] = data.get('db_credentials')
 
         # optional

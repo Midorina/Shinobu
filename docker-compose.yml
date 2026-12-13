@@ -1,0 +1,60 @@
+# Runs one bot (BOT_NAME) together with its IPC server, Lavalink, PostgreSQL and Redis.
+# Setup: see the "Docker" section in README.md.
+name: ${BOT_NAME:-shinobu}
+
+services:
+  bot:
+    build: .
+    image: shinobu-bot:latest
+    init: true
+    restart: unless-stopped
+    environment:
+      BOT_NAME: ${BOT_NAME:-shinobu}
+    volumes:
+      - ./config_${BOT_NAME:-shinobu}.json:/app/config_${BOT_NAME:-shinobu}.json:ro
+      - ./logs:/app/logs
+    depends_on:
+      ipc:
+        condition: service_started
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      lavalink:
+        condition: service_started
+
+  ipc:
+    image: shinobu-bot:latest
+    init: true
+    restart: unless-stopped
+    command: ["python", "ipc/ipc.py", "--host", "0.0.0.0", "--port", "${IPC_PORT:-13337}"]
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${BOT_NAME:-shinobu}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ${BOT_NAME:-shinobu}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2
+    restart: unless-stopped
+    environment:
+      _JAVA_OPTIONS: -Xmx1G
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+
+volumes:
+  db-data:

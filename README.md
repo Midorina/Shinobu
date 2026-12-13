@@ -71,3 +71,22 @@ python3 run.py shinobu
 ``` 
 
 If you needed additional steps during installation, please specify and I will add them.
+
+### Docker
+
+`docker-compose.yml` runs one bot together with its IPC server, Lavalink, PostgreSQL and Redis.
+
+1. Copy `.env.example` to `.env` and set `BOT_NAME`, `IPC_PORT` and `POSTGRES_PASSWORD`.
+2. Create `config_<BOT_NAME>.json` from `config_example.json`, with these values for the containers:
+    - `"ipc_host": "ipc"` and `"ipc_port"` equal to `IPC_PORT`
+    - `"db_credentials"`: `"user": "postgres"`, `"password"` equal to `POSTGRES_PASSWORD`,
+      `"database"` equal to `BOT_NAME`, `"host": "db"`
+    - `"redis_host": "redis://redis"`
+    - `"lavalink_nodes_credentials"`: `"uri": "http://lavalink:2333"` and the password from the Lavalink config
+3. Copy `lavalink/application.example.yml` to `lavalink/application.yml` and fill it in.
+4. Start everything:
+
+```shell
+docker compose up -d --build
+docker compose logs -f bot
+```

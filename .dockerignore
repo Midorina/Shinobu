@@ -1,0 +1,11 @@
+.git
+.idea
+**/__pycache__
+venv
+logs
+config_*.json
+!config_example.json
+.env
+lavalink
+docker-compose.yml
+*.bak*

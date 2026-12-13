@@ -1,6 +1,7 @@
 {
   "token"                                 : "token",
   "ipc_port"                              : 0,
+  "ipc_host"                              : "localhost",
   "db_credentials"                        : {
     "user"    : "mido",
     "password": "CHANGE_THIS",
